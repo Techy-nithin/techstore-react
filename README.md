@@ -3,7 +3,7 @@
 Modern React-based e-commerce web application built using React and Vite.
 
 ## 🚀 Live Demo
-techstore-react-five.vercel.app
+ https://techstore-react-five.vercel.app
 
 ## ✨ Features
 - Product Catalog
