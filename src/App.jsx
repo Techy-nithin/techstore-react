@@ -25,7 +25,25 @@ function App() {
     localStorage.setItem("tech-cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  const [wishlist, setWishlist] = useState([]);
+  const [wishlist, setWishlist] = useState(() => {
+    const savedWishlist = localStorage.getItem("tech-wishlist");
+
+    if (savedWishlist) {
+      try {
+        return JSON.parse(savedWishlist);
+      } catch (error) {
+        console.log("Problem!!!...", error);
+        return [];
+      }
+    } else {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("tech-wishlist", JSON.stringify(wishlist));
+  }, [wishlist]);
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("All");
   const [sortBy, setSortBy] = useState("All");
